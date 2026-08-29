@@ -1,0 +1,270 @@
+<!-- CDNs de CSS e bibliotecas externas -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- HEADER & NAVBAR -->
+<header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border-b border-gray-200 dark:border-slate-700 shadow-sm transition-theme">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="scrollToTop()">
+            <div class="bg-brand-600 text-white p-2.5 rounded-xl shadow-md">
+                <i class="fa-solid fa-motorcycle text-2xl"></i>
+            </div>
+            <div>
+                <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white block">Catálogo de Motos</span>
+                <span class="text-xs text-brand-600 dark:text-brand-400 font-medium">Encontre a sua moto ideal</span>
+            </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6 font-medium text-sm">
+            <a href="#catalogo" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Catálogo</a>
+            <a href="#consorcio" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Consórcio</a>
+            <a href="#como-escolher" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Guia de Escolha</a>
+            <button onclick="openComparisonModal()" class="relative flex items-center gap-2 bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-brand-300 px-3.5 py-1.5 rounded-full font-semibold hover:bg-brand-100 transition-colors">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Comparador</span>
+                <span id="compare-badge" class="bg-brand-600 text-white text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+            </button>
+        </nav>
+
+        <div class="flex items-center gap-3">
+            <div class="flex items-center bg-gray-100 dark:bg-slate-700 p-1 rounded-full border border-gray-200 dark:border-slate-600">
+                <button id="theme-light-btn" onclick="setTheme('light')" class="px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 transition-all bg-white text-yellow-500 shadow-sm dark:bg-transparent dark:text-gray-400" title="Modo Claro">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <button id="theme-dark-btn" onclick="setTheme('dark')" class="px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 transition-all text-gray-400 dark:bg-slate-800 dark:text-brand-400 dark:shadow-sm" title="Modo Escuro">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center bg-gray-100 dark:bg-slate-700 rounded-lg p-1 border border-gray-200 dark:border-slate-600 text-xs font-bold">
+                <button onclick="changeFontSize(1)" class="px-2.5 py-1 rounded hover:bg-white dark:hover:bg-slate-600 transition-colors" title="Aumentar Fonte (A+)">A+</button>
+                <span class="text-gray-300 dark:text-slate-500">|</span>
+                <button onclick="resetFontSize()" class="px-2 py-1 rounded hover:bg-white dark:hover:bg-slate-600 transition-colors text-gray-500 dark:text-gray-400" title="Restaurar Tamanho">100%</button>
+                <span class="text-gray-300 dark:text-slate-500">|</span>
+                <button onclick="changeFontSize(-1)" class="px-2.5 py-1 rounded hover:bg-white dark:hover:bg-slate-600 transition-colors" title="Diminuir Fonte (A-)">A-</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- HERO BANNER -->
+<section class="relative text-white py-16 md:py-24 overflow-hidden bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
+        <div class="max-w-2xl text-center md:text-left">
+            <span class="inline-flex items-center gap-2 bg-brand-500/20 text-brand-300 border border-brand-400/30 text-xs px-3 py-1.5 rounded-full uppercase tracking-widest font-bold mb-4 backdrop-blur-sm">
+                <i class="fa-solid fa-flag-checkered text-brand-400"></i> Guia Prático e Comparativo
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                ENCONTRE A SUA <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-sky-300">MOTO IDEAL</span>
+            </h1>
+            <p class="mt-4 text-gray-300 text-base sm:text-lg leading-relaxed">
+                Seja uma moto esportiva, um modelo para trabalhar no dia a dia com economia, fazer viagens longas ou encarar estradas de chão. Compare modelos e simule consórcios em um só lugar!
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
+                <a href="#catalogo" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-brand-600/30 transition-all flex items-center gap-2 hover:-translate-y-0.5">
+                    <i class="fa-solid fa-compass"></i> Explorar Catálogo
+                </a>
+                <a href="#consorcio" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-7 py-3.5 rounded-xl transition-all flex items-center gap-2 backdrop-blur-md hover:-translate-y-0.5">
+                    <i class="fa-solid fa-calculator"></i> Simular Consórcio
+                </a>
+            </div>
+        </div>
+
+        <div class="w-full md:w-80 bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-2xl">
+            <label class="block text-sm font-semibold mb-2 text-white flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass text-brand-400"></i> Busca Rápida
+            </label>
+            <div class="relative">
+                <input type="text" id="hero-search" oninput="applyFilters()" placeholder="Ex: CG 160, Ninja, BMW..." class="w-full pl-10 pr-4 py-3 rounded-xl text-gray-900 dark:text-white bg-white dark:bg-slate-800 border-none focus:ring-2 focus:ring-brand-400 outline-none placeholder-gray-400 text-sm shadow-inner">
+                <i class="fa-solid fa-motorcycle absolute left-3.5 top-3.5 text-gray-400"></i>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-1.5 text-xs text-gray-300">
+                <span class="font-medium text-gray-400">Atalhos:</span>
+                <button onclick="setSearchFilter('160')" class="bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded text-white transition-colors">160cc</button>
+                <button onclick="setSearchFilter('Trail')" class="bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded text-white transition-colors">Trail</button>
+                <button onclick="setSearchFilter('BMW')" class="bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded text-white transition-colors">BMW</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN CATALOG CONTAINER -->
+<main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+    <div class="flex flex-col lg:flex-row gap-8">
+        <aside class="w-full lg:w-64 shrink-0">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-gray-200 dark:border-slate-700 sticky top-24 transition-theme">
+                <div class="flex items-center justify-between border-b border-gray-100 dark:border-slate-700 pb-3 mb-4">
+                    <h3 class="font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-brand-600 dark:text-brand-400"></i> Filtros
+                    </h3>
+                    <button onclick="clearFilters()" class="text-xs text-brand-600 dark:text-brand-400 hover:underline font-semibold">Limpar tudo</button>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Uso Recomendado</label>
+                    <div class="space-y-1.5">
+                        <label class="flex items-center gap-2.5 text-sm cursor-pointer hover:text-brand-600 dark:hover:text-brand-400">
+                            <input type="checkbox" value="urbano" class="filter-uso rounded text-brand-600 focus:ring-brand-500" onchange="applyFilters()">
+                            <span><i class="fa-solid fa-city text-xs text-gray-400"></i> Dia a dia / Trabalho</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-sm cursor-pointer hover:text-brand-600 dark:hover:text-brand-400">
+                            <input type="checkbox" value="terra" class="filter-uso rounded text-brand-600 focus:ring-brand-500" onchange="applyFilters()">
+                            <span><i class="fa-solid fa-mountain text-xs text-gray-400"></i> Estrada de Chão / Off-Road</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-sm cursor-pointer hover:text-brand-600 dark:hover:text-brand-400">
+                            <input type="checkbox" value="viagem" class="filter-uso rounded text-brand-600 focus:ring-brand-500" onchange="applyFilters()">
+                            <span><i class="fa-solid fa-route text-xs text-gray-400"></i> Viagens Longas</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-5 border-t border-gray-100 dark:border-slate-700 pt-4">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Categoria</label>
+                    <div class="space-y-1.5">
+                        <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+                            <input type="checkbox" value="Street" class="filter-tipo rounded text-brand-600 focus:ring-brand-500" onchange="applyFilters()">
+                            <span>Street</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+                            <input type="checkbox" value="Esportiva" class="filter-tipo rounded text-brand-600 focus:ring-brand-500" onchange="applyFilters()">
+                            <span>Esportiva</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+                            <input type="checkbox" value="Trail" class="filter-tipo rounded text-brand-600 focus:ring-brand-500" onchange="applyFilters()">
+                            <span>Trail</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+                            <input type="checkbox" value="Big Trail" class="filter-tipo rounded text-brand-600 focus:ring-brand-500" onchange="applyFilters()">
+                            <span>Big Trail</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+                            <input type="checkbox" value="Scooter" class="filter-tipo rounded text-brand-600 focus:ring-brand-500" onchange="applyFilters()">
+                            <span>Scooter</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="flex-grow">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 transition-theme">
+                <div>
+                    <h2 class="font-bold text-gray-900 dark:text-white">Modelos Disponíveis</h2>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Exibindo <span id="moto-count" class="font-semibold text-brand-600 dark:text-brand-400">0</span> motos encontradas</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <label for="sort-select" class="text-xs font-semibold text-gray-500 dark:text-gray-400 whitespace-nowrap">Ordenar por:</label>
+                    <select id="sort-select" onchange="applyFilters()" class="bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white text-sm rounded-lg border border-gray-300 dark:border-slate-600 p-2 focus:ring-brand-500 outline-none">
+                        <option value="relevancia">Relevância</option>
+                        <option value="preco-asc">Menor Preço</option>
+                        <option value="preco-desc">Maior Preço</option>
+                        <option value="consumo">Mais Econômica (km/l)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="motos-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+
+            <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-800 rounded-2xl border border-dashed border-gray-300 dark:border-slate-700">
+                <i class="fa-solid fa-motorcycle text-5xl text-gray-300 dark:text-slate-600 mb-3"></i>
+                <h3 class="text-lg font-bold text-gray-700 dark:text-gray-300">Nenhuma moto encontrada</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Tente remover alguns filtros para visualizar mais opções.</p>
+                <button onclick="clearFilters()" class="mt-4 bg-brand-600 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-brand-500 transition-colors">Limpar Filtros</button>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- CONSÓRCIO SECTION -->
+<section id="consorcio" class="bg-white dark:bg-slate-800 border-t border-b border-gray-200 dark:border-slate-700 py-16 transition-theme">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">Planejamento Financeiro</span>
+            <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mt-3">Como funciona o Consórcio de Motos?</h2>
+            <p class="text-gray-600 dark:text-gray-300 mt-2 text-sm sm:text-base">
+                O consórcio é uma opção sem juros bancários perfeita para quem quer adquirir sua moto zero km planejando parcelas que cabem no bolso.
+            </p>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-900 to-brand-950 text-white rounded-3xl p-6 sm:p-10 shadow-2xl max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8 border border-slate-700">
+            <div class="flex-1">
+                <h3 class="text-2xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-brand-400"></i> Simule a sua Parcela
+                </h3>
+                <p class="text-xs text-gray-300 mt-2">Calcule o valor aproximado das mensalidades de acordo com o valor total da moto dos seus sonhos.</p>
+
+                <div class="mt-6">
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span>Valor da Moto (Crédito):</span>
+                        <span id="sim-credito-val" class="text-brand-400 text-sm font-bold">R$ 20.000</span>
+                    </div>
+                    <input type="range" id="sim-credito-range" min="10000" max="100000" step="1000" value="20000" oninput="runConsorcioSimulation()" class="w-full accent-brand-500 cursor-pointer">
+                </div>
+
+                <div class="mt-4">
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span>Prazo do Plano:</span>
+                        <span id="sim-meses-val" class="text-brand-400 text-sm font-bold">48 Meses</span>
+                    </div>
+                    <input type="range" id="sim-meses-range" min="24" max="80" step="12" value="48" oninput="runConsorcioSimulation()" class="w-full accent-brand-500 cursor-pointer">
+                </div>
+            </div>
+
+            <div class="w-full md:w-72 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-center">
+                <span class="text-xs text-gray-300 font-semibold uppercase tracking-wider block">Parcela Estimada</span>
+                <span id="sim-resultado-parcela" class="text-3xl font-extrabold text-brand-300 my-2 block">R$ 479,16</span>
+                <span class="text-[11px] text-gray-400 block mb-4">*Inclui taxa administrativa estimada (15%).</span>
+                <button onclick="submitConsorcioForm()" class="w-full bg-brand-500 hover:bg-brand-400 text-white text-xs font-bold py-3 rounded-xl shadow-lg transition-all">Tenho Interesse</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GUIA DE ESCOLHA -->
+<section id="como-escolher" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white text-center mb-8">
+        Qual tipo de moto atende a sua necessidade?
+    </h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-gray-200 dark:border-slate-700 shadow-sm transition-theme flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Trabalho &amp; Uso Urbano</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Focadas em economia de combustível, manutenção barata e agilidade no trânsito intenso.
+                </p>
+            </div>
+            <button onclick="filterByPreset('urbano')" class="mt-6 w-full py-2 bg-gray-100 dark:bg-slate-700 hover:bg-brand-600 hover:text-white text-gray-700 dark:text-gray-200 text-xs font-bold rounded-lg transition-colors">Ver Motos para Trabalho</button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-gray-200 dark:border-slate-700 shadow-sm transition-theme flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 rounded-xl flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-tree"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Estrada de Chão &amp; Misto</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Modelos Trail com suspensão reforçada e rodas maiores. Enfrentam buracos e terra batida com estabilidade.
+                </p>
+            </div>
+            <button onclick="filterByPreset('terra')" class="mt-6 w-full py-2 bg-gray-100 dark:bg-slate-700 hover:bg-brand-600 hover:text-white text-gray-700 dark:text-gray-200 text-xs font-bold rounded-lg transition-colors">Ver Motos para Off-Road</button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-gray-200 dark:border-slate-700 shadow-sm transition-theme flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Viagens Longas</h3>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Motos confortáveis, com motores mais fortes e tanques grandes para viagens em rodovias.
+                </p>
+            </div>
+            <button onclick="filterByPreset('viagem')" class="mt-6 w-full py-2 bg-gray-100 dark:bg-slate-700 hover:bg-brand-600 hover:text-white text-gray-700 dark:text-gray-200 text-xs font-bold rounded-lg transition-colors">Ver Motos para Viagem</button>
+        </div>
+    </div>
+</section>
